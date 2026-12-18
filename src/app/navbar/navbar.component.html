@@ -1,24 +1,27 @@
-<nav class="navbar navbar-expand-lg navbar-light sticky-top bg-clear shadow-sm mt-0">
-  <div class="container-fluid">
-    <a class="navbar-brand">Jose's Portfolio</a>
+<nav class="site-nav" [class.open]="isOpen" aria-label="Main navigation">
+  <div class="bar">
+    <a class="brand" href="#home" (click)="closeMenu()">
+      <span class="brand-dot"></span>Jose's Portfolio
+    </a>
 
-    <button class="navbar-toggler"
+    <button class="burger"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavAltMarkup"
-            aria-controls="navbarNavAltMarkup"
-            aria-expanded="false"
+            (click)="toggleMenu()"
+            [attr.aria-expanded]="isOpen"
+            aria-controls="primary-menu"
             aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
+  </div>
 
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup" #navbarCollapse>
-      <div class="navbar-nav">
-        <a class="nav-item nav-link" href="#home">Home</a>
-        <a class="nav-item nav-link" href="#about-me">About Me</a>
-        <a class="nav-item nav-link" href="#projects">My Projects</a>
-        <a class="nav-item nav-link" href="#contact-me">Contact Me</a>
-      </div>
-    </div>
+  <div class="menu" id="primary-menu">
+    <ul>
+      <li><a href="#home" [class.active]="active === 'home'" (click)="closeMenu()">Home</a></li>
+      <li><a href="#about-me" [class.active]="active === 'about-me'" (click)="closeMenu()">About Me</a></li>
+      <li><a href="#projects" [class.active]="active === 'projects'" (click)="closeMenu()">My Projects</a></li>
+      <li><a href="#contact-me" [class.active]="active === 'contact-me'" (click)="closeMenu()">Contact Me</a></li>
+    </ul>
   </div>
 </nav>

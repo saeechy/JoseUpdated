@@ -2,14 +2,21 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgFor } from '@angular/common';
 
+import { FxDirective } from '../shared/fx.directive';
+
 @Component({
   selector: 'app-my-projects',
   standalone: true,
-  imports: [NgFor, CommonModule],
+  imports: [NgFor, CommonModule, FxDirective],
   templateUrl: './my-projects.component.html',
   styleUrl: './my-projects.component.css'
 })
 export class MyProjectsComponent {
+  // Split a comma-separated string (e.g. tools) into tags
+  tags(value: string): string[] {
+    return value.split(',').map(v => v.trim()).filter(Boolean);
+  }
+
 // Display only (no editing mode)
   myWork: string = "This is where your CMS content will appear after migrating from PHP.";
 

@@ -1,42 +1,202 @@
-.navbar a {
-    font-size: 20px;
-    color: rgb(255, 255, 255);
-    text-decoration: none;
-    font-weight: 500;
-    margin-left: 40px;
-    transition: .5s;
-    text-shadow: 0 0 10px #000000;
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  padding: 0.75rem 1rem;
+  pointer-events: none;
 }
 
-.navbar a:hover, .navbar a.active {
-    color: rgb(41, 49, 51);
-    text-shadow: 0 0 10px #ffffff;
+/* Floating frosted-glass bar */
+.site-nav {
+  pointer-events: auto;
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: rgba(4, 12, 14, 0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 34px rgba(0, 8, 10, 0.28);
 }
-.navbar-nav .nav-link:hover {
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem 0.6rem 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.menu ul {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: #c9d4df;
+  text-decoration: none;
   cursor: pointer;
-}
-@media (max-width: 992px) {
-  .navbar-collapse.show {
-    margin-bottom: 220px; /* pushes content DOWN */
-  }
-}
-@media (max-width: 992px) {
-  .navbar .navbar-collapse {
-    position: static !important;
-    width: 100%;
-  }
-
-  .navbar-collapse.show {
-    margin-bottom: 20px; /* your push-down hack */
-  }
+  transition: color 0.3s ease, background 0.3s ease;
 }
 
+.menu a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+}
 
+.menu a.active {
+  color: var(--dark);
+  background: linear-gradient(110deg, var(--a1), var(--a2));
+}
 
+/* ---------- Hamburger button ---------- */
+.burger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
 
+.burger span {
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.35s ease, opacity 0.25s ease, top 0.35s ease;
+}
 
+.burger span:nth-child(1) { top: 15px; }
+.burger span:nth-child(2) { top: 21px; }
+.burger span:nth-child(3) { top: 27px; }
 
+.open .burger span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.open .burger span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.open .burger span:nth-child(3) { top: 21px; transform: rotate(-45deg); }
 
+.burger:focus-visible {
+  outline: 2px solid var(--a1);
+  outline-offset: 2px;
+}
 
+/* ---------- Desktop ---------- */
+@media (min-width: 992px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0.6rem;
+  }
+}
 
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 991.98px) {
+  .burger {
+    display: block;
+  }
 
+  /* Dropdown overlays the page instead of pushing it down */
+  .menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(4, 12, 14, 0.94);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid transparent;
+    box-shadow: 0 18px 30px rgba(0, 8, 10, 0.3);
+    transition: grid-template-rows 0.4s ease, visibility 0s linear 0.4s, border-color 0.4s;
+  }
+
+  .open .menu {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    border-color: rgba(255, 255, 255, 0.09);
+    transition: grid-template-rows 0.4s ease, visibility 0s, border-color 0.4s;
+  }
+
+  .menu ul {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 0.75rem;
+  }
+
+  .menu li {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .open .menu li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .open .menu li:nth-child(1) { transition-delay: 0.08s; }
+  .open .menu li:nth-child(2) { transition-delay: 0.14s; }
+  .open .menu li:nth-child(3) { transition-delay: 0.20s; }
+  .open .menu li:nth-child(4) { transition-delay: 0.26s; }
+
+  .menu li:first-child { padding-top: 0.6rem; }
+  .menu li:last-child { padding-bottom: 0.75rem; }
+
+  .menu a {
+    display: block;
+    padding: 0.8rem 1rem;
+    margin: 0.15rem 0;
+    border-radius: 14px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu li,
+  .burger span {
+    transition: none !important;
+  }
+}

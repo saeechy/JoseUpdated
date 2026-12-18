@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 import { environment } from '../../environments/environment';
+import { FxDirective } from '../shared/fx.directive';
 
 @Component({
   selector: 'app-contact-me',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, FxDirective],
   templateUrl: './contact-me.component.html',
   styleUrl: './contact-me.component.css'
 })

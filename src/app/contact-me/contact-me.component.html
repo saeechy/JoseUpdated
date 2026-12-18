@@ -1,102 +1,91 @@
-<div class="bg"></div>
-<div class="bg bg2"></div>
+<div class="container my-5" appFx>
+  <div class="text-center my-5 reveal">
+    <h1 class="title-x display-3">Contact Information</h1>
+  </div>
 
-<div class="container my-5 fade-in">
-  <figure class="text-center my-5">
-    <h1 class="display-3 playfair-display-sc-bold">Contact Information</h1>
-  </figure>
+  <div class="contact-grid">
 
-  <div class="row justify-content-center align-items-start g-5">
-    <div class="col-lg-6">
-      <section>
-        <div class="card shadow" style="border-radius: 15px;">
-          <div class="card-body p-4">
+    <!-- ============ FORM ============ -->
+    <section class="card-x spot reveal form-card">
+      <h2 class="form-title playfair-display-sc-bold">Work with me!</h2>
 
-            <h1 class="mb-4 text-center playfair-display-sc-bold">Work with me!</h1>
-
-            <!-- Minimal success / error alerts -->
-            <div *ngIf="sent" class="alert alert-success py-2 text-center" role="alert">
-              Message sent
-            </div>
-            <div *ngIf="errorMsg" class="alert alert-danger py-2 text-center" role="alert">
-              {{ errorMsg }}
-            </div>
-
-            <form (ngSubmit)="submitForm()">
-              <div class="mb-3">
-                <label class="form-label">Full Name</label>
-                <input type="text" class="form-control form-control-lg"
-                       [(ngModel)]="formData.name" name="name" required />
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label">Email Address</label>
-                <input type="email" class="form-control form-control-lg"
-                       [(ngModel)]="formData.email" name="email" required />
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label">Message</label>
-                <textarea rows="4" class="form-control"
-                          [(ngModel)]="formData.message" name="message" required></textarea>
-              </div>
-
-              <div class="text-center">
-                <button type="submit" class="btn btn-outline-dark btn-lg px-5" [disabled]="sending">
-                  {{ sending ? 'Sending...' : 'Submit' }}
-                </button>
-              </div>
-            </form>
-
-          </div>
+      <!-- Minimal success / error alerts -->
+      @if (sent) {
+        <div class="toast-x ok" role="alert">
+          <i class="fa-solid fa-circle-check"></i> Message sent
         </div>
-      </section>
-    </div>
-
-    <div class="col-lg-6 d-flex flex-column gap-4">
-
-      <div class="card shadow border-0 rounded-4">
-        <div class="card-body d-flex align-items-center gap-4 ps-4">
-          <i class="fa-solid fa-envelope fa-2x text-dark"></i>
-          <div>
-            <h5 class="mb-1">Email</h5>
-            <p class="mb-1 text-muted">jb1289716&#64;gmail.com</p>
-            <a href="mailto:jb1289716@gmail.com" class="btn btn-sm btn-outline-dark">Send Email</a>
-          </div>
+      }
+      @if (errorMsg) {
+        <div class="toast-x err" role="alert">
+          <i class="fa-solid fa-circle-exclamation"></i> {{ errorMsg }}
         </div>
+      }
+
+      <form (ngSubmit)="submitForm()">
+        <div class="field">
+          <input type="text" id="cf-name" placeholder=" "
+                 [(ngModel)]="formData.name" name="name" required />
+          <label for="cf-name">Full Name</label>
+        </div>
+
+        <div class="field">
+          <input type="email" id="cf-email" placeholder=" "
+                 [(ngModel)]="formData.email" name="email" required />
+          <label for="cf-email">Email Address</label>
+        </div>
+
+        <div class="field">
+          <textarea rows="5" id="cf-message" placeholder=" "
+                    [(ngModel)]="formData.message" name="message" required></textarea>
+          <label for="cf-message">Message</label>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn-x" [disabled]="sending">
+            {{ sending ? 'Sending...' : 'Submit' }}
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ CONTACT CARDS ============ -->
+    <div class="contact-list">
+
+      <div class="card-x spot tilt reveal contact-card" style="--i: 1">
+        <span class="c-icon"><i class="fa-solid fa-envelope"></i></span>
+        <div class="c-body">
+          <h3>Email</h3>
+          <p>jb1289716&#64;gmail.com</p>
+        </div>
+        <a href="mailto:jb1289716@gmail.com" class="pill-link">Send Email <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
-      <div class="card shadow border-0 rounded-4">
-        <div class="card-body d-flex align-items-center gap-4 ps-4">
-          <i class="fa-solid fa-phone fa-2x text-dark"></i>
-          <div>
-            <h5 class="mb-1">Phone</h5>
-            <p class="mb-1 text-muted">+63 945 607 5477</p>
-            <a href="tel:+639456075477" class="btn btn-sm btn-outline-dark">Call Now</a>
-          </div>
+      <div class="card-x spot tilt reveal contact-card" style="--i: 2">
+        <span class="c-icon"><i class="fa-solid fa-phone"></i></span>
+        <div class="c-body">
+          <h3>Phone</h3>
+          <p>+63 945 607 5477</p>
         </div>
+        <a href="tel:+639456075477" class="pill-link">Call Now <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
-      <div class="card shadow border-0 rounded-4">
-        <div class="card-body d-flex align-items-center gap-4 ps-4">
-          <i class="fa-brands fa-facebook fa-2x text-dark"></i>
-          <div>
-            <h5 class="mb-1">Facebook</h5>
-            <p class="mb-1 text-muted">facebook.com/Jose.Reyes.899</p>
-            <a href="https://facebook.com/Jose.Reyes.899" class="btn btn-sm btn-outline-dark">Visit Profile</a>
-          </div>
+      <div class="card-x spot tilt reveal contact-card" style="--i: 3">
+        <span class="c-icon"><i class="fa-brands fa-facebook"></i></span>
+        <div class="c-body">
+          <h3>Facebook</h3>
+          <p>facebook.com/Jose.Reyes.899</p>
         </div>
+        <a href="https://facebook.com/Jose.Reyes.899" target="_blank" rel="noopener" class="pill-link">Visit Profile <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
-      <div class="card shadow border-0 rounded-4">
-        <div class="card-body d-flex align-items-center gap-4 ps-4">
-          <i class="fa-brands fa-github fa-2x text-dark"></i>
-          <div>
-            <h5 class="mb-1">GitHub</h5>
-            <p class="mb-1 text-muted">github.com/saeechy</p>
-            <a href="https://github.com/saeechy" class="btn btn-sm btn-outline-dark">View Projects</a>
-          </div>
+      <div class="card-x spot tilt reveal contact-card" style="--i: 4">
+        <span class="c-icon"><i class="fa-brands fa-github"></i></span>
+        <div class="c-body">
+          <h3>GitHub</h3>
+          <p>github.com/saeechy</p>
         </div>
+        <a href="https://github.com/saeechy" target="_blank" rel="noopener" class="pill-link">View Projects <i class="fa-solid fa-arrow-right"></i></a>
       </div>
 
     </div>

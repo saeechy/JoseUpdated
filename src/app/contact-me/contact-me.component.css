@@ -1,0 +1,207 @@
+:host {
+  display: block;
+  padding-bottom: 3rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ================= Form ================= */
+.form-card {
+  padding: 2.2rem 2.1rem 2.4rem;
+}
+
+.form-card:hover {
+  translate: 0 0;
+}
+
+.form-title {
+  margin: 0 0 1.6rem;
+  text-align: center;
+  font-size: 2rem;
+  background: linear-gradient(110deg, var(--a1), var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* floating-label fields */
+.field {
+  position: relative;
+  margin-bottom: 1.1rem;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 1.5rem 1rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.field label {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+  transition: top 0.25s ease, font-size 0.25s ease, color 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--a1);
+  background: rgba(127, 255, 212, 0.06);
+  box-shadow: 0 0 0 4px rgba(127, 255, 212, 0.15);
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label {
+  top: 0.42rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--a1);
+}
+
+/* alerts */
+.toast-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  animation: toastIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.toast-x.ok {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.toast-x.err {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the submit button sits on a dark card, so give it a light outline */
+.form-card .btn-x {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+/* ================= Contact cards ================= */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.c-icon {
+  flex: 0 0 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  font-size: 1.3rem;
+  color: var(--a1);
+  background: rgba(127, 255, 212, 0.08);
+  border: 1px solid rgba(127, 255, 212, 0.22);
+  transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease;
+}
+
+.contact-card:hover .c-icon {
+  transform: rotate(-8deg) scale(1.1);
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  color: var(--dark);
+}
+
+.c-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.c-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.c-body p {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.pill-link i {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.pill-link:hover {
+  background: linear-gradient(110deg, var(--a1), var(--a2));
+  border-color: transparent;
+  color: var(--dark);
+}
+
+.pill-link:hover i {
+  transform: translateX(4px);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 991.98px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575.98px) {
+  .form-card { padding: 1.7rem 1.25rem 1.9rem; }
+  .contact-card { flex-wrap: wrap; }
+  .pill-link { margin-left: calc(54px + 1.2rem); }
+}

@@ -1,0 +1,422 @@
+:host {
+  display: block;
+}
+
+/* ================= Bento layout ================= */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.marquee-card { grid-column: span 12; padding-inline: 0; }
+.marquee-card .eyebrow { padding-inline: 1.6rem; }
+.tech-card { grid-column: span 7; }
+.edu-card { grid-column: span 5; }
+.cert-card { grid-column: span 4; }
+
+/* ================= Marquee ================= */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee + .marquee {
+  margin-top: 0.8rem;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 32s linear infinite;
+}
+
+.track.reverse {
+  animation-direction: reverse;
+  animation-duration: 38s;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  gap: 0.8rem;
+  padding-right: 0.8rem;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 1.05rem;
+  white-space: nowrap;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.pill::before {
+  content: "✦";
+  font-size: 0.8rem;
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pill:hover {
+  transform: scale(1.08);
+  border-color: var(--a1);
+  background: rgba(127, 255, 212, 0.12);
+}
+
+/* ================= Technical skills ================= */
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.tech-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.tech-icon {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--a1);
+  background: rgba(127, 255, 212, 0.08);
+  border: 1px solid rgba(127, 255, 212, 0.22);
+  transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease;
+}
+
+.tech-row:hover .tech-icon {
+  transform: rotate(-8deg) scale(1.1);
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  color: #050d0f;
+}
+
+.tech-body h3 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ================= Education ================= */
+.years {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  font-family: "Playfair Display SC", serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.years .line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  transform-origin: left;
+}
+
+.years .line::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--a2);
+  box-shadow: 0 0 14px var(--a2);
+}
+
+.edu-detail + .edu-detail {
+  margin-top: 1.1rem;
+}
+
+.edu-detail small {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.edu-detail p {
+  margin: 0.15rem 0 0;
+  font-size: 1.1rem;
+}
+
+/* ================= Certifications ================= */
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 190px;
+  cursor: pointer;
+}
+
+.cert-card:hover { color: var(--ink); }
+
+.cert-index {
+  font-family: "Playfair Display SC", serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+  transition: -webkit-text-stroke-color 0.4s ease;
+}
+
+.cert-card:hover .cert-index {
+  -webkit-text-stroke-color: var(--a1);
+}
+
+.cert-card h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cert-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--a1);
+}
+
+.cert-cta i {
+  transition: transform 0.35s ease;
+}
+
+.cert-card:hover .cert-cta i {
+  transform: translateX(8px);
+}
+
+/* shine sweep */
+.cert-card .cert-index::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: skewX(-18deg);
+}
+
+.cert-card:hover .cert-index::after {
+  animation: shine 0.9s ease;
+}
+
+@keyframes shine {
+  to { left: 130%; }
+}
+
+/* ================= Timeline ================= */
+.timeline {
+  position: relative;
+  max-width: 820px;
+  margin-inline: auto;
+  padding-left: 2.6rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--a1), var(--a2));
+  transform-origin: top;
+}
+
+.t-item {
+  position: relative;
+}
+
+.t-item + .t-item {
+  margin-top: 1.25rem;
+}
+
+.t-dot {
+  position: absolute;
+  left: -2.6rem;
+  top: 1.7rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #050d0f;
+  border: 2px solid var(--a1);
+}
+
+.t-dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.t-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.t-card p {
+  margin: 0;
+  color: #b4c0cb;
+}
+
+.t-card:hover {
+  translate: 6px 0;
+}
+
+/* ================= Major projects ================= */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 250px;
+}
+
+.proj-num {
+  font-family: "Playfair Display SC", serif;
+  font-size: 4.6rem;
+  line-height: 1;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+  transition: color 0.4s ease, -webkit-text-stroke-color 0.4s ease;
+}
+
+.proj-card:hover .proj-num {
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke-color: transparent;
+}
+
+.proj-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.proj-card p {
+  margin: 0;
+  color: #b4c0cb;
+}
+
+.proj-bar {
+  margin-top: auto;
+  height: 3px;
+  width: 36px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--a1), var(--a2));
+  transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.proj-card:hover .proj-bar {
+  width: 100%;
+}
+
+/* ================= Scroll-triggered animations ================= */
+@keyframes drawLine {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes drawX {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+/* timeline: line draws, then items slide in one by one */
+.fx-ready .timeline.in-view {
+  animation: none;
+}
+
+.fx-ready .timeline.in-view::before {
+  animation: drawLine 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.fx-ready .timeline.in-view .t-item {
+  animation: revealUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 260ms + 300ms);
+}
+
+/* education line draws */
+.fx-ready .edu-card.in-view .line {
+  animation: drawX 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s backwards;
+}
+
+/* skill tags pop in */
+.fx-ready .tech-card.in-view .tag {
+  animation: popIn 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--r, 0) * 120ms + 350ms);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 991.98px) {
+  .tech-card, .edu-card { grid-column: span 12; }
+  .cert-card { grid-column: span 6; }
+  .projects { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+  .card-x { padding: 1.25rem; }
+  .marquee-card .eyebrow { padding-inline: 1.25rem; }
+  .cert-card { grid-column: span 12; min-height: 0; }
+  .projects { grid-template-columns: 1fr; }
+  .proj-card { min-height: 0; }
+  .years { font-size: 1.7rem; }
+  .timeline { padding-left: 2.2rem; }
+  .t-dot { left: -2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

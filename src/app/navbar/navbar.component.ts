@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, HostListener, OnDestroy } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
@@ -6,8 +6,13 @@ import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@ang
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
 })
-export class NavbarComponent {
-   isOpen = false;
+export class NavbarComponent implements AfterViewInit, OnDestroy {
+  isOpen = false;
+  active = 'home';
+
+  private spy?: IntersectionObserver;
+
+  constructor(private host: ElementRef<HTMLElement>, private cdr: ChangeDetectorRef) {}
 
   toggleMenu() {
     this.isOpen = !this.isOpen;
@@ -16,24 +21,51 @@ export class NavbarComponent {
   closeMenu() {
     this.isOpen = false;
   }
-  @ViewChild('navbarCollapse', { static: true }) navbarCollapse!: ElementRef;
 
-  private shownHandler = () => document.body.classList.add('push-down');
-  private hiddenHandler = () => document.body.classList.remove('push-down');
-
+  // Highlight the link of the section currently in the middle of the screen
   ngAfterViewInit() {
-    const el = this.navbarCollapse.nativeElement;
-    el.addEventListener('shown.bs.collapse', this.shownHandler);
-    el.addEventListener('hidden.bs.collapse', this.hiddenHandler);
+    if (!('IntersectionObserver' in window)) return;
+
+    this.spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && this.active !== e.target.id) {
+            this.active = e.target.id;
+            this.cdr.detectChanges();
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+
+    ['home', 'about-me', 'projects', 'contact-me'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) this.spy!.observe(el);
+    });
   }
 
   ngOnDestroy() {
-    const el = this.navbarCollapse?.nativeElement;
-    if (el) {
-      el.removeEventListener('shown.bs.collapse', this.shownHandler);
-      el.removeEventListener('hidden.bs.collapse', this.hiddenHandler);
+    this.spy?.disconnect();
+  }
+
+  // Close when tapping anywhere outside the navbar
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event) {
+    if (this.isOpen && !this.host.nativeElement.contains(event.target as Node)) {
+      this.closeMenu();
     }
-    // cleanup body class if component destroyed while open
-    document.body.classList.remove('push-down');
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.closeMenu();
+  }
+
+  // Reset when the screen grows to the desktop layout
+  @HostListener('window:resize')
+  onResize() {
+    if (window.innerWidth >= 992) {
+      this.closeMenu();
+    }
   }
 }
